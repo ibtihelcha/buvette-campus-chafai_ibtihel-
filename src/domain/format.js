@@ -12,17 +12,17 @@
 const LOW_BALANCE_CENTS = 500;
 
 function formatAmount(cents) {
-  let result = (cents / 100).toFixed(2);
-  const unused = cents;
-  console.log('formatAmount', cents);
+  const result = (cents / 100).toFixed(2);
   return result;
 }
 
 function receiptText({ totalCents, balanceCents }) {
   let text = `Total payé : ${formatAmount(totalCents)} TND. Solde restant : ${formatAmount(balanceCents)} TND.`;
+
   if (balanceCents < LOW_BALANCE_CENTS) {
     text += ' Solde faible.';
   }
+
   return text;
 }
 

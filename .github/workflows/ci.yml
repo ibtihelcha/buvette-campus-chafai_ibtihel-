@@ -1,0 +1,56 @@
+name: BuvetteCampus CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: aaaa
+          POSTGRES_DB: buvettecampus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier ESLint
+        run: npm run lint
+
+      - name: Exécuter les tests unitaires et intégration
+        run: npm test -- --runInBand
+        env:
+          DATABASE_URL: postgres://postgres:aaaa@localhost:5432/buvettecampus
+
+      - name: Installer les navigateurs Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Exécuter les tests E2E
+        run: npm run e2e
+        env:
+          DATABASE_URL: postgres://postgres:aaaa@localhost:5432/buvettecampus
+

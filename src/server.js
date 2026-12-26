@@ -10,7 +10,7 @@ const { Pool } = require('pg');
 const { createApp } = require('./app');
 const { initDb } = require('./db/init');
 
-const DATABASE_URL = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/buvettecampus';
+const DATABASE_URL = process.env.DATABASE_URL || 'postgres://postgres:aaaa@localhost:5434/buvettecampus';
 const PORT = Number(process.env.PORT) || 3000;
 
 async function main() {
